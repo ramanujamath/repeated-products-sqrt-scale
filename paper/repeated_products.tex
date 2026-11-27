@@ -1,0 +1,1024 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\frc}[1]{\{#1\}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\arcosh}{arcosh}
+
+\title{Repeated products near the square-root scale}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take the integers $N, N+1, \dots, N+H$ and multiply them in pairs, with squares allowed.
+There are $\binom{H+2}{2}$ such pairs, but some products coincide. We call the
+number of coincidences, $\binom{H+2}{2}$ minus the number of distinct products, the
+\emph{deficit}. We show that the deficit is
+$\sqrt N\, G(\lambda) + O_\lambda(N^{1/3}\log 2N)$ when $H=\floor{\lambda\sqrt N}$ and $\lambda>0$ is fixed.
+Here $G$ is a finite sum of elementary functions weighted by a simple arithmetic function.
+The coefficient $G(\lambda)$ vanishes for $\lambda\le 2$ and is positive for $\lambda>2$.
+The proof counts pairs of equal products, which gives the main term. It then shows
+that triples of equal products are rare; this is the hard part, which uses a truncated
+Fourier expansion and second-derivative estimates for exponential sums with algebraic
+phases. An asymptotic evaluation of $G$ yields a two-term formula for the deficit,
+\[
+\frac{H^3}{N}\Bigl(\frac{1}{\pi^2}\log\frac{H}{\sqrt N}+\kappa+o(1)\Bigr),
+\]
+valid whenever $H/\sqrt N\to\infty$ and $H\le N^{1/2+\delta}$ for a fixed $\delta<1/27$. The
+constant $\kappa$ is explicit in terms of Euler's constant and $\zeta'(2)$. In both
+regimes almost every repeated product has exactly two factorizations.
+\end{abstract}
+
+\noindent\textbf{Mathematics Subject Classification (2020).} Primary 11N37; Secondary 11L07, 11B30.\\
+\textbf{Keywords.} Products in short intervals; repeated factorizations; divisor sums; exponential sums.
+
+\section{Introduction}
+
+\subsection{The question}
+Fix a positive integer $N$ and a nonnegative integer $H$, and let
+\[
+I = I_{N,H} = \{N, N+1, \dots, N+H\}.
+\]
+For a positive integer $m$, let $r(m)=r_{N,H}(m)$ be the number of ways to write $m=ab$
+with $a,b\in I$ and $a\le b$. We call each such pair $(a,b)$ a \emph{representation} of $m$.
+Representations are unordered, and $a=b$ is allowed. There are
+$\binom{H+2}{2}$ unordered pairs from $I$, so the number
+$M(N,H)$ of distinct products $ab$ with $a,b\in I$ satisfies
+\[
+D(N,H) := \binom{H+2}{2} - M(N,H) = \sum_{m\ge1,\ r(m)\ge1}\bigl(r(m)-1\bigr).
+\]
+We call $D(N,H)$ the \emph{deficit}. It counts every representation beyond the first, and it
+vanishes exactly when all products are distinct. Two further sums control it:
+\[
+\cC(N,H) = \sum_{m\ge1}\binom{r(m)}{2},\qquad \cT(N,H)=\sum_{m\ge1}\binom{r(m)}{3},
+\]
+the numbers of pairs and of triples of distinct representations of a common product.
+(As usual $\binom{r}{k}=0$ when $0\le r<k$; all sums here are finite.)
+
+For small $H$ every product is distinct. We shall see (Proposition~\ref{prop:mult}) that the
+first coincidence requires $H\ge 1+2\sqrt N$, so the natural scale is $H\asymp\sqrt N$.
+The question is: once $H=\lambda\sqrt N$ with $\lambda>2$, how large is the deficit?
+
+\subsection{Main results}
+The answer involves two ingredients. The first is the elementary function
+\begin{equation}\label{eq:F}
+F(z)=\begin{cases}0,& 0<z\le 2,\\[2pt]
+z\log\Bigl(\dfrac{z+\sqrt{z^2-4}}{2}\Bigr)-\sqrt{z^2-4},& z>2.\end{cases}
+\end{equation}
+It is continuous and increasing, since $F'(z)=\arcosh(z/2)>0$ for $z>2$. Here
+$\arcosh y = \log(y+\sqrt{y^2-1})$ for $y \ge 1$. The second is the arithmetic function
+\[
+\rho(t)=\#\{(a,b)\in\{0,1,\dots,t-1\}^2 : t\mid ab\}=\sum_{a=0}^{t-1}\gcd(a,t)\qquad(t\in\N),
+\]
+with the convention $\gcd(0,t)=t$. The second expression holds because, for fixed $a$, exactly
+$\gcd(a,t)$ residues $b$ satisfy $t\mid ab$. The function $\rho$ is multiplicative, with
+$\rho(p^k)=(k+1)p^k-kp^{k-1}$ for prime powers. For $\lambda>0$ put
+\begin{equation}\label{eq:G}
+G(\lambda)=\sum_{\substack{t\in\N\\ t<\lambda^2/4}}\frac{\rho(t)}{\sqrt t}\,F\Bigl(\frac{\lambda}{\sqrt t}\Bigr).
+\end{equation}
+This is a finite sum, and empty when $\lambda\le 2$. All its terms are nonnegative and
+the term $t=1$ equals $F(\lambda)$. Hence $G(\lambda)=0$ for $\lambda\le2$, $G(\lambda)>0$ for
+$\lambda>2$, and $G(\lambda)=F(\lambda)$ for $2<\lambda\le2\sqrt2$.
+
+\begin{theorem}\label{thm:fixed}
+Fix $\lambda>0$ and put $H=\floor{\lambda\sqrt N}$. Then, as $N\to\infty$,
+\begin{equation}\label{eq:thm1}
+D(N,H)=\sqrt N\,G(\lambda)+O_\lambda\bigl(N^{1/3}\log 2N\bigr).
+\end{equation}
+For $0<\lambda\le 2$ the deficit is exactly zero. For $2<\lambda\le 2\sqrt2$ every repeated
+product has exactly two representations, and $D(N,H)=\sqrt N\,F(\lambda)+O_\lambda(N^{1/3})$.
+\end{theorem}
+
+To let $\lambda$ grow with $N$ we need a bound for triples that is explicit in $\lambda$.
+
+\begin{theorem}\label{thm:uniform}
+There is an absolute constant $C_1\ge1$ with the following property. Let $N\ge 2$ and
+$\lambda\ge2$, put $R=\sqrt N$ and $H=\floor{\lambda R}$, and suppose $R\ge C_1\lambda^{12}$. Then
+\begin{align}
+\cT(N,H)&\ll \lambda^{15/2}N^{1/3}\bigl\{\log 2N+(\log 2\lambda)^2\bigr\},\label{eq:Tbound}\\
+D(N,H)&=R\,G(\lambda)+O\bigl(\lambda^{15/2}N^{1/3}\bigl\{\log 2N+(\log 2\lambda)^2\bigr\}\bigr),\label{eq:Duniform}
+\end{align}
+with absolute implied constants.
+\end{theorem}
+
+For the second term of the asymptotics we need Euler's constant
+$\gamma=\lim_{n\to\infty}(1+\tfrac12+\dots+\tfrac1n-\log n)$ and the Riemann zeta function
+$\zeta(s)=\sum_{n\ge1}n^{-s}$ for real $s>1$, with derivative $\zeta'(s)=-\sum_{n\ge1}(\log n)\,n^{-s}$. Put
+\begin{equation}\label{eq:kappa}
+\kappa=\frac{6\gamma-11}{36\,\zeta(2)}-\frac{\zeta'(2)}{12\,\zeta(2)^2}=-0.0983967677\ldots.
+\end{equation}
+
+\begin{theorem}\label{thm:growing}
+Fix $0<\delta<1/27$ and put $\varepsilon_\delta=\frac16-\frac92\delta>0$. Let $N, H$ be positive integers
+with $2\le\lambda:=H/\sqrt N\le N^{\delta}$. Then, for all $N$ larger than a bound depending only on $\delta$,
+\begin{equation}\label{eq:thm3}
+D(N,H)=\frac{H^3}{N}\Bigl(\frac{\log\lambda}{\pi^2}+\kappa+O\bigl(\lambda^{-1}+N^{-\varepsilon_\delta}(\log 2N)^2\bigr)\Bigr),
+\end{equation}
+with an absolute implied constant. Consequently, whenever $H/\sqrt N\to\infty$ and $H\le N^{1/2+\delta}$,
+\[
+D(N,H)=\frac{H^3}{N}\Bigl(\frac{1}{\pi^2}\log\frac{H}{\sqrt N}+\kappa+o(1)\Bigr).
+\]
+\end{theorem}
+
+Finally, the deficit is essentially a count of products with exactly two representations. Let
+\[
+B_2(N,H)=\#\{m: r(m)=2\},\qquad B_{\ge3}(N,H)=\#\{m: r(m)\ge3\}.
+\]
+These count products, whereas $\cT$ counts triples of representations.
+
+\begin{corollary}\label{cor:two}
+For all $N\ge1$ and $H\ge0$,
+\begin{equation}\label{eq:B}
+B_{\ge3}(N,H)\le\cT(N,H),\qquad 0\le D(N,H)-B_2(N,H)\le 2\,\cT(N,H).
+\end{equation}
+For fixed $\lambda>2$ and $H=\floor{\lambda\sqrt N}$,
+\[
+B_2(N,H)=\sqrt N\,G(\lambda)+O_\lambda(N^{1/3}\log 2N),\qquad B_{\ge3}(N,H)\ll_\lambda N^{1/3}\log 2N,
+\]
+so $B_2/(B_2+B_{\ge3})\to1$. The same proportion tends to $1$ whenever $H/\sqrt N\to\infty$ and
+$H\le N^{1/2+\delta}$ for a fixed $0<\delta<1/27$.
+\end{corollary}
+
+\subsection{Context}
+Erd\H{o}s's multiplication-table problem asks how many distinct products $ab$ arise with
+$a,b\le n$. Ford determined the order of magnitude~\cite{Ford}. Erd\H{o}s and Turk studied
+equal products and multiplicative dependence among integers in short intervals~\cite{ErdosTurk}.
+Here the interval starts at $N$ and has length comparable to $\sqrt N$, and we want the first
+asymptotic term of the deficit $D(N,H)$, which is much smaller than the number of products.
+
+Soundararajan and Xu~\cite[Proposition~4.1 and Remark~4.3]{SX} give leading-order estimates
+for product sets in a much wider range. Their stated conclusions do not identify the
+lower-order quantity studied here. Xu and Zhou~\cite[Lemma~3.2]{XZ} bound the multiplicative
+energy, that is, the number of ordered quadruples $(a,b,c,d)$ with $ab=cd$. For our interval
+their bound reads
+\[
+\#\{(a,b,c,d)\in I^4: ab=cd\}\le 2(H+1)^2+\frac{4(H+1)^3}{N}\bigl(1+\log(H+1)\bigr).
+\]
+Our results identify the deficit itself, together with its exact coefficient, at the
+square-root scale. They are consistent with this bound: for large $\lambda$ the deficit is
+about $H^3\log(H/\sqrt N)/(\pi^2N)$.
+
+Chan~\cite{Chan2005,Chan2018} studied close factorizations of a single integer and the thresholds at which they
+occur. In a later preprint (\emph{Numbers with three close factorizations and central lattice
+points on hyperbolas}, arXiv:2507.07094, 2025) he corrects an assertion about small
+parameters and gives constructions from Pell equations. Those results describe the geometry
+of individual products. We instead count repeated representations over a whole interval;
+the threshold statements in Section~\ref{sec:pairs} serve only as preliminaries.
+
+The exponential-sum tools are classical. Kolesnik~\cite{Kolesnik} treats sums containing a
+fractional-part term, as ours do. The new features here are that the coefficients vary with the
+counting parameters, and that the ratio of second derivatives that governs the oscillation has a
+critical point inside the summation range. Section~\ref{sec:triples} controls both uniformly.
+Afifurrahman and Corrigan~\cite[Theorem~1.1]{AC} obtain asymptotics for moments of restricted
+divisor functions in boxes whose sides are fixed powers of one parameter. Their error terms
+are not uniform enough to handle our moving intervals.
+
+\subsection{Strategy}
+Section~\ref{sec:pairs} turns two representations of one product into a lattice point
+$(t,s,u)$ with an explicit divisibility condition, and counts these points with an
+error that is explicit in $\lambda$. This produces the main term $\sqrt N\,G(\lambda)$ for $\cC(N,H)$.
+Since $0\le \cC-D\le\cT$ (Proposition~\ref{prop:CD}), the deficit has the same main term
+provided triples are rare. Section~\ref{sec:triples} proves this. Three representations
+force a certain integer to be a perfect square. We count how often that happens through
+a truncated Fourier expansion and a second-derivative estimate tailored to the algebraic
+functions that appear. Section~\ref{sec:coef} computes $G(\lambda)$ for large $\lambda$, and
+Section~\ref{sec:proofs} assembles the proofs. Section~\ref{sec:numerics} reports a numerical check.
+
+\subsection{Notation}
+$\N=\{1,2,\dots\}$; $\#E$ is the number of elements of a finite set $E$; $\log$ is the natural
+logarithm; $a\mid b$ means $a$ divides $b$; $\floor{x}$ and $\ceil{x}$ are the floor and ceiling
+of $x$. For real $x$, $\frc{x}=x-\floor{x}$ is the fractional part, $\norm{x}=\min_{n\in\Z}|x-n|$
+is the distance to the nearest integer, and $\e(x)=\exp(2\pi i x)$. We write $\tau(n)$ for the
+number of divisors of $n$, $\varphi(n)$ for Euler's function, and $\mu(n)$ for the M\"obius
+function. The notations $f=O(g)$ and $f\ll g$ both mean $|f|\le Cg$ for a constant $C$. A
+subscript ($O_\lambda$, $\ll_\lambda$) indicates that $C$ may depend on $\lambda$; otherwise $C$ is
+absolute. $f\asymp g$ means $f\ll g\ll f$. Asymptotic statements in $N$ refer to $N\to\infty$.
+Letters $c, C$ denote positive absolute constants that may change from one line to the next.
+The length of an interval or of a finite union of intervals $J$ is $|J|$. Derivatives are
+written with primes or with superscripts in parentheses.
+
+\section{Pairs of representations}\label{sec:pairs}
+
+\subsection{Parametrization}
+Two different representations of the same integer can be written uniquely as
+\[
+ad=bc,\qquad a<b\le c<d.
+\]
+Indeed, $a$ is the smallest of the four factors and $d=m/a$ is its partner, while $(b,c)$ is
+the other representation. The same pair of representations is
+therefore never written in two ways.
+
+\begin{lemma}\label{lem:param}
+Pairs of distinct representations in $I_{N,H}$ correspond bijectively to triples $(t,s,u)\in\N^3$ with
+\begin{equation}\label{eq:param}
+s\le u,\qquad t\mid su,\qquad N\le \frac{su}{t},\qquad \frac{(s+t)(u+t)}{t}\le N+H,
+\end{equation}
+via
+\[
+a=\frac{su}{t},\qquad b=a+s,\qquad c=a+u,\qquad d=a+s+u+t.
+\]
+Every such triple satisfies
+\begin{equation}\label{eq:tH}
+H\ge t+2\sqrt{Nt}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Given $ad=bc$ with $a<b\le c<d$, set $s=b-a$, $u=c-a$ and $t=a+d-b-c$. Then
+\[
+su=(b-a)(c-a)=bc-ab-ac+a^2=ad-ab-ac+a^2=a(a+d-b-c)=at,
+\]
+so $t=su/a$ is a positive integer, $a=su/t$, and the displayed formulas hold. Conversely, those
+formulas produce positive integers with $a<b\le c<d$ and $ad=bc$. All four factors lie in $I$
+exactly when $a\ge N$ and $d\le N+H$. Since $d=(s+t)(u+t)/t$, these are the last two conditions
+in~\eqref{eq:param}. The parameters are recovered from the factors, so the correspondence is a
+bijection. Finally, by the arithmetic–geometric mean inequality,
+\[
+H\ge d-a=s+u+t\ge 2\sqrt{su}+t=2\sqrt{at}+t\ge2\sqrt{Nt}+t.\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:mult}
+Every product has at most $1+\floor{(\sqrt{N+H}-\sqrt N)^2}$ representations in $I_{N,H}$. In
+particular, there are no repeated products when $H<1+2\sqrt N$, and no product has three
+representations when $H<2+2\sqrt{2N}$.
+\end{proposition}
+
+\begin{proof}
+For a fixed product $m$, the representations $(a,b)$ have pairwise different sums $a+b$,
+since $a$ and $b$ are the roots of $x^2-(a+b)x+m$. If $m$ has $r$ representations,
+the largest and smallest sums therefore differ by an integer $t\ge r-1$. In the notation of
+Lemma~\ref{lem:param} applied to these two representations, this difference is exactly
+$t=(a+d)-(b+c)$. Inequality~\eqref{eq:tH} says $(\sqrt t+\sqrt N)^2\le N+H$, that is,
+$t\le(\sqrt{N+H}-\sqrt N)^2$. The two special cases correspond to $t\ge1$ and $t\ge2$.
+\end{proof}
+
+For each $t\in\N$ let $\cC_t(N,H)$ be the number of triples in Lemma~\ref{lem:param} with first
+coordinate $t$, so that $\cC(N,H)=\sum_{t\ge1}\cC_t(N,H)$. By~\eqref{eq:tH}, $\cC_t=0$ unless
+$H\ge t$ and $(H-t)^2\ge4Nt$. In that case $\cC_t$ is given by the finite formula
+\begin{equation}\label{eq:Ct}
+\cC_t(N,H)=\sum_{1\le s\le (H-t)/2}\max\Bigl(0,\Bigl\lfloor\frac{u_s^+}{q_s}\Bigr\rfloor-\Bigl\lfloor\frac{u_s^--1}{q_s}\Bigr\rfloor\Bigr),
+\end{equation}
+where
+\[
+q_s=\frac{t}{\gcd(t,s)},\qquad u_s^-=\max\Bigl(s,\Bigl\lceil\frac{tN}{s}\Bigr\rceil\Bigr),\qquad
+u_s^+=\Bigl\lfloor\frac{t(N+H)}{s+t}\Bigr\rfloor-t.
+\]
+Here $u_s^-\le u\le u_s^+$ restates the conditions $s\le u$, $su\ge tN$ and $(s+t)(u+t)\le t(N+H)$.
+The divisibility $t\mid su$ is equivalent to $q_s\mid u$. The range of $s$ follows from $s\le u$
+and $s+u+t=d-a\le H$.
+
+\begin{proposition}\label{prop:CD}
+For all $N\ge1$ and $H\ge0$,
+\[
+0\le \cC(N,H)-D(N,H)\le \cT(N,H).
+\]
+\end{proposition}
+
+\begin{proof}
+For each integer $r\ge1$,
+\[
+\binom r2-(r-1)=\frac{(r-1)(r-2)}{2}.
+\]
+The right side is $0$ for $r=1,2$, and is at most $\binom r3=\frac{r(r-1)(r-2)}{6}$ for $r\ge3$.
+Sum over all products $m$ with $r=r(m)\ge1$.
+\end{proof}
+
+\subsection{Three standard tools}
+We use three classical estimates. A real-valued function $\phi$ evaluated along integers is called
+a \emph{phase}, and $\sum\e(\phi(s))$ an \emph{exponential sum}.
+
+\smallskip\noindent\emph{Second-derivative test.} Let $J$ be an interval and $\phi$ a twice
+continuously differentiable real function on $J$ with $\eta\le|\phi''|\le A_0\eta$, where $\eta>0$ and
+$A_0\ge1$. Then
+\begin{equation}\label{eq:vdC}
+\Bigl|\sum_{s\in J\cap\Z}\e(\phi(s))\Bigr|\ll_{A_0}(|J|+1)\sqrt\eta+\eta^{-1/2};
+\end{equation}
+see~\cite[Theorem~2.2]{GK}.
+
+\smallskip\noindent\emph{Discrepancy.} For real numbers $\theta_1,\dots,\theta_L$, the (unnormalized)
+discrepancy
+\[
+\Delta=\sup_{0\le\alpha<\beta\le1}\bigl|\#\{n\le L:\alpha\le\frc{\theta_n}<\beta\}-L(\beta-\alpha)\bigr|
+\]
+measures how far the fractional parts are from being evenly spread. The Erd\H{o}s--Tur\'an
+inequality states that for every integer $K\ge1$,
+\begin{equation}\label{eq:ET}
+\Delta\le C\Bigl(\frac{L}{K+1}+\sum_{j=1}^{K}\frac1j\Bigl|\sum_{n=1}^{L}\e(j\theta_n)\Bigr|\Bigr)
+\end{equation}
+with an absolute constant $C$~\cite[Ch.~2, Theorem~2.5]{KN}, \cite[Theorem~3.26]{DP}. Koksma's inequality~\cite[Ch.~2,
+Theorem~5.1]{KN} says that for a function $b$ on $[0,1)$ of bounded variation $\Var(b)$,
+\begin{equation}\label{eq:Koksma}
+\Bigl|\sum_{n=1}^{L}b(\frc{\theta_n})-L\int_0^1 b\Bigr|\le \Var(b)\,\Delta.
+\end{equation}
+Applied to $b(y)=y-\frac12$, this bounds centered sums of fractional parts by $\Delta$.
+
+\smallskip\noindent\emph{Partial summation.} The total variation of a complex-valued function $b$ on $[\alpha,\beta]$ is
+\[
+\Var_{[\alpha,\beta]}(b)=\sup_{\alpha=x_0<\dots<x_q=\beta}\sum_{\nu=1}^{q}|b(x_\nu)-b(x_{\nu-1})|.
+\]
+If every partial sum $\sum_{s\le y}z_s$ of a sequence $(z_s)$ over $s\in J\cap\Z$ has modulus at most $\mathcal B$, then
+\begin{equation}\label{eq:ps}
+\Bigl|\sum_{s\in J\cap\Z}b(s)z_s\Bigr|\le\mathcal B\bigl(\sup_J|b|+\Var_J(b)\bigr).
+\end{equation}
+
+\subsection{Counting pairs}
+
+\begin{theorem}\label{thm:pairs}
+Let $R=\sqrt N\ge\lambda\ge2$ and $H=\floor{\lambda R}$. Then, with an absolute implied constant,
+\begin{equation}\label{eq:pairs}
+\cC(N,H)=R\,G(\lambda)+O\bigl(\lambda^{10/3}R^{2/3}\log2\lambda\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:tH}, only $1\le t<\lambda^2/4$ occur, since $H\le\lambda R$ and $t+2R\sqrt t\le \lambda R$
+force $\sqrt t<\lambda/2$. Fix such a $t$. For real $s>0$ put
+\[
+\ell_t(s)=\frac{t(N+H)}{s+t}-t-\frac{tN}{s},\qquad s_0=\frac{tR}{\lambda}.
+\]
+For fixed $s$, the real numbers $u$ allowed by the last two conditions of~\eqref{eq:param} fill
+an interval of length $\ell_t(s)$, nonempty exactly where $\ell_t(s)\ge0$.
+
+\emph{Step 1: splitting the range of $s$.} We treat $s\le R\sqrt t$ and $s>R\sqrt t$ separately.
+Note that $R\sqrt t=\sqrt{tN}$. If $s\le R\sqrt t$, then $u\ge tN/s\ge R\sqrt t\ge s$, so the condition
+$s\le u$ is automatic. Moreover $su\ge tN$ and $u\le s+u+t\le H$ give $s\ge tN/H\ge s_0$. So
+the first part is supported where $\ell_t(s)\ge0$ inside $[s_0,R\sqrt t]$. Split this interval
+into dyadic blocks $S\le s<2S$. Then $S\ge s_0\ge t$ because $R\ge\lambda$, and there are
+$O(\log(2\lambda/\sqrt t))$ blocks.
+
+\emph{Step 2: the lattice-point error.} Fix a residue pair $(\alpha,\beta)$ modulo $t$ with $t\mid\alpha\beta$;
+there are $\rho(t)$ of them. Count the $u\equiv\beta\pmod t$ allowed for $s\equiv\alpha\pmod t$. Writing
+$u=\beta+tm$, the count is the difference of the floors of
+\[
+\frac{N+H}{s+t}-1-\frac\beta t\qquad\text{and}\qquad \frac{N-1/t}{s}-\frac\beta t.
+\]
+The second expression encodes the inequality $su\ge tN$, which for integers $s,u$ is the same as $su>tN-1$.
+Now regard either expression, multiplied by an integer $j\ge1$, as a function of the index $n$ in
+$s=\alpha+tn$. Its second derivative in $n$ is $\asymp jR^2t^2/S^3$ with absolute constants. A block
+contains $O(S/t)$ terms of the progression, so~\eqref{eq:vdC} bounds the corresponding exponential sum by
+\[
+\ll R\sqrt{j/S}+\frac{S^{3/2}}{Rt\sqrt j}.
+\]
+If $S\ge (Rt)^{2/3}$, apply~\eqref{eq:ET} with $K=\floor{S/(Rt)^{2/3}}$. The discrepancy of each of the
+two sequences is then at most
+\[
+C\Bigl(R^{2/3}t^{-1/3}+\frac{S^{3/2}}{Rt}\Bigr)\le CR^{2/3}t^{-1/3}.
+\]
+The last inequality uses $S\le R\sqrt t$ and $t\le R^2$. If $S<(Rt)^{2/3}$, the trivial bound $O(S/t)$ gives the same estimate.
+By~\eqref{eq:Koksma} with $b(y)=y-\frac12$, replacing each floor $\floor{x}$ by $x-\frac12$ changes the sum
+over a block by at most this amount (points with integer $x$ included). Summing over residue
+pairs, blocks and $t$, the total error from the floors is at most
+\begin{equation}\label{eq:floor}
+CR^{2/3}\sum_{t<\lambda^2/4}\rho(t)\,t^{-1/3}\log\frac{2\lambda}{\sqrt t}\ll\lambda^{10/3}R^{2/3}\log2\lambda.
+\end{equation}
+To justify the last bound, note that $\rho(t)=\sum_{d\mid t}d\,\varphi(t/d)$ (group the $a$ by $d=\gcd(a,t)$),
+so $\rho(t)\le t\tau(t)$. Also $\sum_{n\le Y}\tau(n)\le CY\log2Y$ (count pairs with product at most $Y$).
+With $X=\lambda^2/4$, split $t\le X$ into ranges $X2^{-m-1}<t\le X2^{-m}$. This gives
+\[
+\sum_{t\le X}t^{2/3}\tau(t)\Bigl(1+\log\frac Xt\Bigr)\le CX^{5/3}\log 2X\sum_{m\ge0}(m+2)2^{-5m/3}\le CX^{5/3}\log2X.
+\]
+
+\emph{Step 3: from sums to integrals.} The function $\ell_t$ has at most one critical point on
+$(0,\infty)$, because
+\[
+\ell_t'(s)=\frac{tN}{s^2}-\frac{t(N+H)}{(s+t)^2}
+\]
+changes sign at most once. Where it is nonnegative, $0\le\ell_t\le\lambda^2$, so its total variation
+there is at most $2\lambda^2$. Replacing the sum of $\ell_t(s)/t$ over one progression $s\equiv\alpha\pmod t$
+by $t^{-2}\int\ell_t$ therefore costs $O(\lambda^2/t)$. The extra term $1/(ts)$ that comes from the
+inclusive boundary $su\ge tN$ costs $O((1+\log 2\lambda)/t^2)$ per residue pair, which is smaller.
+Summing over the $\rho(t)\le t\tau(t)$ residue pairs and over $t$ gives $O(\lambda^4\log2\lambda)$.
+
+\emph{Step 4: the range $s>R\sqrt t$.} Here $u\ge s>R\sqrt t$ and $(s+t)^2\le(s+t)(u+t)\le t(N+H)$, so $s$
+lies in an interval of length $O(\lambda\sqrt t)$, and for each such $s$ the eligible $u$ lie in an
+interval of length $O(\lambda\sqrt t)$ as well. For fixed $s$, the condition $t\mid su$ allows at most
+$C\lambda\sqrt t\gcd(s,t)/t+1$ values of $u$. Over any $O(\lambda\sqrt t)$ consecutive integers $s$, the sum of
+$\gcd(s,t)$ is at most $C\lambda\sqrt t\,\rho(t)/t$, because $\lambda\sqrt t\ge2t$ and a full period sums to
+$\rho(t)$. Hence this range contributes at most
+\[
+C\sum_{t<\lambda^2/4}\Bigl(\lambda^2\frac{\rho(t)}{t}+\lambda\sqrt t\Bigr)\ll\lambda^4\log2\lambda.
+\]
+
+\emph{Step 5: the main term.} Write $y_+=\max(y,0)$. Steps 1–4 give
+\[
+\cC(N,H)=\sum_{t<\lambda^2/4}\frac{\rho(t)}{t^2}\int_{s_0}^{R\sqrt t}\ell_t(s)_+\,ds
++O\bigl(\lambda^{10/3}R^{2/3}\log2\lambda+\lambda^4\log2\lambda\bigr).
+\]
+To evaluate the integral uniformly, compare $\ell_t$ with the simpler function
+\[
+\ell^0_t(s)=\frac{t\lambda R}{s}-t-\frac{t^2R^2}{s^2}.
+\]
+A direct computation gives
+\[
+\ell_t(s)-\ell^0_t(s)=\frac{t(H-\lambda R)}{s}-\frac{t^2H}{s(s+t)}+\frac{t^3R^2}{s^2(s+t)}.
+\]
+Since $|H-\lambda R|\le1$, $s\ge tR/\lambda$ and $R\ge\lambda$, this is $O(\lambda^3/R)$ on the whole range.
+As $|y_+-z_+|\le|y-z|$, replacing $\ell_t$ by $\ell_t^0$ changes the weighted integrals by at most
+\[
+C\lambda^3\sum_{t<\lambda^2/4}\frac{\rho(t)}{t^{3/2}}\le C\lambda^3\sum_{t<\lambda^2/4}\frac{\tau(t)}{\sqrt t}\ll\lambda^4\log2\lambda.
+\]
+Finally put $z=\lambda/\sqrt t>2$ and $\alpha=(z-\sqrt{z^2-4})/2$, the smaller root of $x^2-zx+1$. The
+substitution $s=R\sqrt t\,x$ gives $\ell_t^0(s)=t(z/x-1-1/x^2)$, which is positive exactly for
+$\alpha<x<1/\alpha$. The lower limit becomes $s_0/(R\sqrt t)=1/z$, and $1/z\le\alpha$. Hence
+\[
+\int_{s_0}^{R\sqrt t}\ell^0_t(s)_+\,ds=t^{3/2}R\int_\alpha^1\Bigl(\frac zx-1-\frac1{x^2}\Bigr)dx
+=t^{3/2}R\bigl(-z\log\alpha-\alpha^{-1}+\alpha\bigr)=t^{3/2}R\,F(z),
+\]
+using $1/\alpha=(z+\sqrt{z^2-4})/2$ and $\alpha-1/\alpha=-\sqrt{z^2-4}$. Multiplying by $\rho(t)/t^2$ and
+summing over $t$ gives exactly $R\,G(\lambda)$. Since $R\ge\lambda$ implies
+$\lambda^4\le\lambda^{10/3}R^{2/3}$, all errors are covered by~\eqref{eq:pairs}.
+\end{proof}
+
+\section{Triples are rare}\label{sec:triples}
+
+Throughout this section $N\ge2$ is an integer, $\lambda\ge2$ is real, $R=\sqrt N$ and $H=\floor{\lambda R}$.
+We prove~\eqref{eq:Tbound}, assuming $R\ge C_1\lambda^{12}$; the absolute constant $C_1$ is enlarged
+finitely many times. By Proposition~\ref{prop:mult} we may assume $\lambda>2\sqrt2$, since otherwise
+$\cT=0$. Sums over $s$ are over integers.
+
+\subsection{Encoding a triple}
+Take three distinct representations of one product. Their sums are distinct integers; list them as
+$\Sigma>\Sigma-h>\Sigma-t$ with $1\le h<t$. Apply Lemma~\ref{lem:param} to the representations with the
+largest and smallest sums. This gives $(t,s,u)$ with
+\[
+a=\frac{su}{t},\qquad d=a+s+u+t,\qquad \Sigma=a+d,\qquad 2\le t<\frac{\lambda^2}{4}.
+\]
+The middle representation $(b',c')$ has $b'+c'=\Sigma-h$ and $b'c'=ad$, so $(c'-b')^2$ is the integer
+\begin{equation}\label{eq:disc}
+(\Sigma-h)^2-4ad=(s+u+t-h)^2-\frac{4h}{t}\,su.
+\end{equation}
+(Expand using $\Sigma^2-4ad=(d-a)^2=(s+u+t)^2$ and $\Sigma=2a+s+u+t$.) The data $(t,h,s,u)$ determine
+the three representations, because the outer two come from Lemma~\ref{lem:param} and a
+representation is determined by its sum and product. Hence $\cT(N,H)$ is at most the number of
+tuples $(t,h,s,u)$ for which~\eqref{eq:disc} is a perfect square, even after we drop some of the other
+necessary conditions.
+
+The interval conditions give
+\[
+s+u+t\le H,\qquad su\ge tN,\qquad \frac{tR}{\lambda}\le s\le\lambda R,\qquad
+0\le u-\frac{tN}{s}=\frac{t(a-N)}{s}\le\lambda^2.
+\]
+Therefore we can write
+\begin{equation}\label{eq:k}
+u=\Bigl\lfloor\frac{tN}{s}\Bigr\rfloor+k,\qquad 0\le k\le\floor{\lambda^2}+1\le2\lambda^2.
+\end{equation}
+For the upper bound we drop the condition $t\mid su$.
+
+\subsection{Smooth functions attached to $(t,h)$}
+Put $v=t-h\ge1$ and, for $x>0$,
+\[
+f(x)=\frac tx,\qquad W(x)=x+\frac tx,\qquad g(x)=\sqrt{W(x)^2-4h},
+\]
+\[
+A(x)=\frac{W(x)-2hx/t}{g(x)},\qquad B(x)=\frac{v\,W(x)}{g(x)},\qquad w(x)=\frac{g''(x)}{f''(x)}.
+\]
+Since $W\ge2\sqrt t$, we have $g\ge2\sqrt v>0$, so these functions are smooth. It is convenient
+to note
+\[
+P(x):=x^2g(x)^2=x^4+(2t-4h)x^2+t^2.
+\]
+We will evaluate these functions at $x=s/R$. The bounds on $s$ above, with $s^2\le su=at\le t(N+H)$,
+give $t/\lambda\le x\le\sqrt t\sqrt{1+\lambda/R}$. Since $R\ge\lambda$, all relevant $x$ lie in
+\[
+I_t=\Bigl[\frac{t}{2\lambda},\,2\sqrt t\Bigr],
+\]
+an interval of length less than $\lambda$ that contains $\sqrt t$ in its interior. On $I_t$,
+\begin{equation}\label{eq:basic}
+2\sqrt v\le g\le W\le3\lambda,\qquad \frac{1}{4\sqrt t}\le f''=\frac{2t}{x^3}\le\frac{16\lambda^3}{t^2}.
+\end{equation}
+Direct differentiation gives
+\begin{equation}\label{eq:Aprime}
+A'=-\frac{8hv}{t\,g^3},\qquad \sigma(x):=w(x)-A(x)=\frac{8hvx}{t\,g^3}=-xA'(x).
+\end{equation}
+As $x$ increases from $0$ to $\infty$, $A$ decreases from $1$ to $1-2h/t$. Consequently, on $I_t$,
+\begin{equation}\label{eq:Abounds}
+|A|\le1,\qquad|A'|\le1,\qquad c\lambda^{-4}\le\sigma(x)\le\lambda,\qquad|w(x)|\le1+\lambda.
+\end{equation}
+For the lower bound on $\sigma$, use $hv\ge1$, $x\ge t/(2\lambda)$ and $g\le3\lambda$. For the upper bounds on $\sigma$
+and $|A'|$, use $g^3\ge8v^{3/2}$, $h<t$ and $x \le 2\sqrt t<\lambda$.
+
+\subsection{The square condition becomes a fractional-part condition}
+Write $x=s/R$ and $u=Rf(x)+z$, where by~\eqref{eq:k} $z=k-\frc{Rf(x)}$, with $Rf(x)=tN/s$. Let
+\[
+J(x,z)=\Bigl(W(x)-\frac{2hx}{t}\Bigr)z+vW(x).
+\]
+Substituting $s=Rx$ and $su/t=R^2+Rxz/t$ into~\eqref{eq:disc} shows that the discriminant equals
+\[
+R^2g(x)^2+2R\,J(x,z)+(z+v)^2.
+\]
+Since $|z|\le C\lambda^2$, we have $|J|\le C\lambda^3$ and $(z+v)^2\le C\lambda^4$. Taylor's formula for the square root,
+together with $g\ge2$, gives
+\[
+\sqrt{R^2g^2+2RJ+(z+v)^2}=Rg+\frac Jg+O\Bigl(\frac{\lambda^6}{R}\Bigr)\qquad(R\ge C\lambda^3).
+\]
+For an actual triple the left side is an integer. Hence every encoded triple satisfies
+\begin{equation}\label{eq:Ys}
+\norm{Y_s}\le\frac{C\lambda^6}{R},\qquad
+Y_s=Rg\Bigl(\frac sR\Bigr)-A\Bigl(\frac sR\Bigr)\Bigl\{Rf\Bigl(\frac sR\Bigr)\Bigr\}+kA\Bigl(\frac sR\Bigr)+B\Bigl(\frac sR\Bigr).
+\end{equation}
+So it suffices to count integers $s$ for which $Y_s$ is very close to an integer. The difficulty is the
+fractional-part term $\{Rf(s/R)\}$ inside $Y_s$, which we will remove by a Fourier expansion.
+
+\subsection{Derivative bounds and the critical point}
+Put $L=\lambda^2/t$, so $L>4$. For $1\le m\le4$ and $x\in I_t$,
+\begin{equation}\label{eq:AB}
+|A^{(m)}|\le C_mL^{m-1},\qquad|B^{(m)}|\le C_m\,t\,L^m,
+\end{equation}
+with absolute constants $C_m$. To see this, let $Z=x-t/x$, so that $g=\sqrt{Z^2+4v}$. Since
+$Z^{(m)}$ and $W^{(m)}$ are at most $C_m t/x^{m+1}+1\le C_mL^m$ on $I_t$, and the derivatives of
+$y\mapsto\sqrt{y^2+4v}$ of orders $1$ to $4$ are bounded for $v\ge1$, the chain rule gives
+$|g^{(m)}|\le C_mL^m$. Differentiating $A'=-8hv/(tg^3)$, and using $|A'|\le1$ and $g\ge2$, gives the
+first bound in~\eqref{eq:AB}. The second follows from the identity $B'=\frac t2A'W'$, which comes
+from $gg'=WW'$.
+
+Let $V=kA+B$, and let $U$ denote either $V$ or $V-A$. Since $|k|\le2\lambda^2$, \eqref{eq:AB} gives
+$|U^{(m)}|\le C_m\lambda^2L^{m-1}$ for $1\le m\le4$. The phases we meet below have second derivative
+proportional to $p+j\,w_{U,R}$, where
+\[
+q_U(x)=\frac{U''(x)}{f''(x)}=\frac{x^3U''(x)}{2t},\qquad w_{U,R}=w+\frac{q_U}{R}.
+\]
+Since $x\le2\sqrt t$, differentiating the formula for $q_U$ gives
+\begin{equation}\label{eq:qU}
+|q_U|\le C\lambda^4,\qquad|q_U'|\le C\lambda^6,\qquad|q_U''|\le C\lambda^8.
+\end{equation}
+
+\begin{lemma}\label{lem:crit}
+Let $U=V$ or $U=V-A$, and suppose $R\ge C_1\lambda^{12}$ with $C_1$ large enough. Then $w_{U,R}$ has a
+unique critical point $a_{U,R}$ in $I_t$, and
+\[
+|a_{U,R}-\sqrt t|<\tfrac1{200},\qquad|w_{U,R}'(x)|\ge c\lambda^{-4}|x-a_{U,R}|\qquad(x\in I_t).
+\]
+For every real $p$, every $j\ge1$ and every $0<\eta\le1$, the set
+$\{x\in I_t:|p+j\,w_{U,R}(x)|\le\eta\}$ has at most two connected components and total length at most
+$C\lambda^2\sqrt{\eta/j}$. Moreover $|w_{U,R}-w|\le\frac14\min_{I_t}\sigma$ on $I_t$. All constants are absolute.
+\end{lemma}
+
+\begin{proof}
+Direct differentiation gives
+\begin{equation}\label{eq:wprime}
+w'(x)=-\frac{24hv\,x^3(x^2-t)(x^2+t)}{t\,P(x)^{5/2}}.
+\end{equation}
+So $w$ increases up to $a:=\sqrt t$ and decreases afterwards. Using $P^{5/2}=x^5g^5$ and $x^2+t=xW$, we may write
+\[
+w'(x)=-\Lambda(x)(x-a),\qquad \Lambda(x)=\frac{24hv}{t}\cdot\frac{(x+a)\,W(x)}{x\,g(x)^5}.
+\]
+Since $hv/t\ge\frac12$ (the minimum of $h(t-h)/t$ over $1\le h\le t-1$ is $(t-1)/t$), $W\ge g$ and $g\le3\lambda$, we
+have $\Lambda\ge c\lambda^{-4}$ on $I_t$. On the neighbourhood $|x-a|\le\frac1{100}$, logarithmic differentiation gives
+\[
+\frac{\Lambda'}{\Lambda}=\frac1{x+a}-\frac1x+\frac{W'}{W}-5\frac{g'}{g},\qquad\Bigl|\frac{\Lambda'}{\Lambda}\Bigr|\le10.
+\]
+For the last bound use $a\ge\sqrt2$, $x\ge a-\frac1{100}$, $|Z|\le3|x-a|$, $|Z'|\le3$, $g^2\ge4$,
+$g'/g=ZZ'/g^2$ and $W'/W=Z/(xW)$. Hence $w''=-\Lambda-\Lambda'(x-a)\le-c\lambda^{-4}$ on this neighbourhood,
+while outside it $|w'(x)|\ge c\lambda^{-4}|x-a|$, with the sign given by the factorization.
+
+Now perturb. By~\eqref{eq:qU}, $|q_U'|/R\le C\lambda^6/R$ and $|q_U''|/R\le C\lambda^8/R$, both far smaller than
+$c\lambda^{-4}$ once $R\ge C_1\lambda^{12}$. Inside $|x-a|\le\frac1{100}$ the second derivative of $w_{U,R}$ stays
+below $-c\lambda^{-4}$, and the signs of $w_{U,R}'$ at $a\pm\frac1{200}$ are those of $w'$. So $w_{U,R}$ has exactly one
+critical point $a_{U,R}$, with $|a_{U,R}-a|<\frac1{200}$. Outside the neighbourhood, $w_{U,R}'$ keeps the
+sign of $w'$ and at least half its size. In both regions this gives
+$|w'_{U,R}(x)|\ge c\lambda^{-4}|x-a_{U,R}|$.
+
+Thus $w_{U,R}$ is increasing on one side of $a_{U,R}$ and decreasing on the other, and on each side its
+change over an interval of length $\ell$ is at least $c\lambda^{-4}\ell^2$. The set
+$\{|p+jw_{U,R}|\le\eta\}$ is where $w_{U,R}$ lies in an interval of length $2\eta/j$. It therefore meets each
+monotone piece in at most one interval, of length at most $C\lambda^2\sqrt{\eta/j}$. Finally,
+$|q_U|/R\le C\lambda^4/R\le\frac14c\lambda^{-4}\le\frac14\min_{I_t}\sigma$ once $C_1$ is large.
+\end{proof}
+
+\subsection{Exponential sums with algebraic phases}
+The phases below are algebraic functions of a special shape. For these, the second derivative takes
+each nonzero value only a bounded number of times. This lets us use upper and lower bounds for
+the second derivative that are far apart.
+
+\begin{lemma}\label{lem:alg}
+Fix $0<h<t$, let $P(x)=x^4+(2t-4h)x^2+t^2$, and let
+\[
+\Phi(x)=\frac\alpha x+\beta\,\frac{\sqrt{P(x)}}{x}+\frac{Q(x)}{\sqrt{P(x)}}\qquad(x>0),
+\]
+with $\alpha,\beta$ real and $Q$ a real polynomial of degree at most $2$. For each $y\ne0$ the equation $\Phi''(x)=y$
+has at most $26$ positive solutions. Consequently, if $R>0$, $\psi(s)=\Phi(s/R)$, and
+$\eta_1\le|\psi''(s)|\le\eta_2$ on an interval of length $\ell$, with $0<\eta_1\le\eta_2$, then
+\begin{equation}\label{eq:alg}
+\Bigl|\sum_s\e(\psi(s))\Bigr|\le C\bigl((\ell+1)\sqrt{\eta_2}+\eta_1^{-1/2}\bigr),
+\end{equation}
+where $s$ runs over the integers in the interval and $C$ is absolute (independent of $\alpha,\beta,Q,h,t,R$).
+\end{lemma}
+
+\begin{proof}
+Put
+\begin{align*}
+H_P&=2P^2-xPP'+\tfrac12x^2PP''-\tfrac14x^2(P')^2,\\
+N_Q&=Q''P^2-Q'PP'-\tfrac12QPP''+\tfrac34Q(P')^2 .
+\end{align*}
+A direct computation gives
+\[
+\Phi''(x)=\frac{2\alpha}{x^3}+\frac{\beta H_PP+x^3N_Q}{x^3P^{5/2}}.
+\]
+Hence every solution of $\Phi''(x)=y$ is a root of the polynomial
+\begin{equation}\label{eq:poly26}
+(yx^3-2\alpha)^2P^5-(\beta H_PP+x^3N_Q)^2.
+\end{equation}
+Both $H_P$ and $N_Q$ have degree at most $8$, so $\beta H_PP+x^3N_Q$ has degree at most $12$ and its square
+has degree at most $24$. The first term of~\eqref{eq:poly26} has degree exactly $26$ with leading
+coefficient $y^2\ne0$. So~\eqref{eq:poly26} is a nonzero polynomial of degree $26$. Squaring may introduce
+extra roots, but that only helps an upper bound.
+
+For~\eqref{eq:alg}, split the interval according to the dyadic levels
+$2^r\eta_1\le|\psi''|\le2^{r+1}\eta_1$ ($r\ge0$, $2^r\eta_1\le\eta_2$). Since
+$\psi''(s)=R^{-2}\Phi''(s/R)$, the boundary of each level consists of interval endpoints and solutions of at most
+four equations $\Phi''=y$ with $y\ne0$. So each level has a bounded number of components. Apply~\eqref{eq:vdC}
+with $A_0=2$ on each component (assigning shared endpoints to one component). The terms involving lengths
+total at most $C\ell\sqrt{\eta_2}$, since the lengths add up to $\ell$. The remaining terms form geometric series,
+bounded by $C\sum_r\sqrt{2^r\eta_1}\le C\sqrt{\eta_2}$ and $C\sum_r(2^r\eta_1)^{-1/2}\le C\eta_1^{-1/2}$.
+\end{proof}
+
+Both choices of $U$ fit Lemma~\ref{lem:alg}: since $g=\sqrt P/x$, one checks that $U=Q/\sqrt P$ with
+\[
+Q(x)=\Bigl(k\Bigl(1-\frac{2h}t\Bigr)+v\Bigr)x^2+t(k+v)
+\]
+for $U=V=kA+B$, and with $k$ replaced by $k-1$ for $U=V-A$. Therefore every phase
+$R(pf+jg)(s/R)+jU(s/R)$, with integers $p$ and $j$, satisfies the hypotheses of Lemma~\ref{lem:alg}.
+
+\subsection{A truncated Fourier expansion}
+For real $a$ and integer $p$ put
+\[
+c_p(a)=\int_0^1\e\bigl(-(p+a)y\bigr)\,dy=\begin{cases}\dfrac{1-\e(-a)}{2\pi i(p+a)},&p+a\ne0,\\[6pt]1,&p+a=0.\end{cases}
+\]
+These are the Fourier coefficients of the function $\theta\mapsto\e(-a\frc\theta)$, which has period $1$.
+
+\begin{lemma}\label{lem:fourier}
+Let $K_0$ be a positive integer and $|a|\le K_0/2$. Then, uniformly for real $\theta$,
+\begin{equation}\label{eq:fourier}
+\e(-a\frc\theta)=\sum_{|p|\le K_0}c_p(a)\e(p\theta)+O\bigl(E_{K_0}(\theta)\bigr),\qquad
+E_{K_0}(\theta)=\begin{cases}\min\bigl(1,(K_0\norm\theta)^{-1}\bigr),&\theta\notin\Z,\\1,&\theta\in\Z,\end{cases}
+\end{equation}
+with an absolute implied constant.
+\end{lemma}
+
+\begin{proof}
+For $\theta\notin\Z$ the full Fourier series converges to $\e(-a\frc\theta)$. On the tails $|p|>K_0$ we have
+$|p+a|\ge|p|/2$, and partial summation gives the bound $O((K_0\norm\theta)^{-1})$. To get the bound $O(1)$,
+pair the terms $p$ and $-p$. Since $1/(p+a)=1/p+O(|a|/p^2)$ and $1/(-p+a)=-1/p+O(|a|/p^2)$, the paired tail
+equals a multiple of $\sum_{p>K_0}\sin(2\pi p\theta)/p$ plus an error $O(|a|/K_0)=O(1)$. The sine tail is
+uniformly bounded: split it at $p\asymp\norm\theta^{-1}$, bound the first part trivially and the second
+by partial summation. At an integer $\theta$ the full series converges to the average of the two one-sided
+limits, which differs from $\e(-a\frc\theta)=1$ by at most $1$, and the paired-tail bound still applies.
+\end{proof}
+
+\subsection{Exponential sums with the parameter weights}
+Put $\omega_{t,h}=\sqrt{t/v}\ge1$ and $\Omega_{t,h}=C_3\,\omega_{t,h}$, with $C_3$ a large absolute constant.
+From~\eqref{eq:Aprime}, the bounds on $x$ and $g$, and the last claim of Lemma~\ref{lem:crit},
+\begin{equation}\label{eq:sigma}
+\sigma(x)\ge\frac{4hv}{27\lambda^4},\qquad\sigma(x)\le\frac{2h}{\sqrt t\sqrt v},\qquad|w_{U,R}(x)|\le C\omega_{t,h}\qquad(x\in I_t).
+\end{equation}
+
+\begin{lemma}\label{lem:expsum}
+Assume the hypotheses of Lemma~\ref{lem:crit}. Let $1\le j\le R$ and let $p$ be an integer with $|p|\le\Omega_{t,h}j$.
+Then for every subinterval $J\subseteq I_t$ and either choice of $U$,
+\begin{equation}\label{eq:expsum}
+\Bigl|\sum_{s/R\in J}\e\Bigl(R(pf+jg)\Bigl(\frac sR\Bigr)+jU\Bigl(\frac sR\Bigr)\Bigr)\Bigr|\le C\bigl(\lambda^{5/4}R^{3/4}j^{-1/4}+\lambda^{3/2}\sqrt{Rj}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The second derivative of the phase $\psi(s)$ in $s$ is $R^{-1}f''(x)\,(p+jw_{U,R}(x))$ at $x=s/R$. Discard the
+set of Lemma~\ref{lem:crit} where $|p+jw_{U,R}|\le\eta$; it contains at most $C\lambda^2R\sqrt{\eta/j}+O(1)$ integers $s$.
+On a level $\nu<|p+jw_{U,R}|\le2\nu$, \eqref{eq:basic} shows that $|\psi''|$ lies between $c\nu/(\sqrt tR)$ and
+$C\lambda^3\nu/(t^2R)$. Lemma~\ref{lem:alg} bounds the sum over a component of length $\ell$ (in the
+variable $s$) by
+\[
+C\Bigl(\frac{\lambda^{3/2}}{t}(\ell+1)\sqrt{\nu/R}+t^{1/4}\sqrt{R/\nu}\Bigr).
+\]
+Each level has at most four components, their lengths add up to at most $2\sqrt t\,R$, and the
+largest level is $O(\omega_{t,h}j)$ by~\eqref{eq:sigma} and $|p|\le\Omega_{t,h}j$. Summing over the
+dyadic levels $\nu\ge\eta$ gives
+\[
+C\Bigl(\lambda^2R\sqrt{\eta/j}+\lambda^{3/2}(tv)^{-1/4}\sqrt{Rj}+t^{1/4}\sqrt{R/\eta}+1\Bigr).
+\]
+Choose $\eta=\lambda^{-3/2}(j/R)^{1/2}\le1$. Since $t^{1/4}\le\lambda^{1/2}$ and $tv\ge1$, this is the bound~\eqref{eq:expsum}.
+\end{proof}
+
+The phase $jRf(s/R)$ alone is also covered by Lemma~\ref{lem:alg} (take $\beta=0$, $Q=0$). Its second
+derivative lies between $j/(4\sqrt tR)$ and $16\lambda^3j/(t^2R)$, so
+\[
+\Bigl|\sum_{s/R\in I_t}\e\bigl(jRf(s/R)\bigr)\Bigr|\le C\Bigl(\frac{\lambda^{3/2}}{\sqrt t}\sqrt{Rj}+t^{1/4}\sqrt{R/j}\Bigr).
+\]
+By~\eqref{eq:ET} with cutoff $\floor{R^{1/3}}$, the sequence $Rf(s/R)$ ($s/R\in I_t$) has discrepancy at most
+$C\lambda^{3/2}R^{2/3}$. The function $E_{K_0}$ has integral $O(\log(2K_0)/K_0)$ over $[0,1)$ and bounded total
+variation, so~\eqref{eq:Koksma} gives
+\begin{equation}\label{eq:Esum}
+\sum_{s/R\in I_t}E_{K_0}\bigl(Rf(s/R)\bigr)\le C\Bigl(\frac{\lambda R\log2K_0}{K_0}+\lambda^{3/2}R^{2/3}\Bigr).
+\end{equation}
+
+\subsection{Removing the fractional part}
+Set $K=\floor{R^{1/3}}$, $K_0=4K$, and $b=\min\bigl(1,\frac18\min_{I_t}\sigma\bigr)$. For an integer $j$ with $1\le j\le K$ let
+\[
+\cS_j(t,h,k)=\sum_{s/R\in I_t}\e(jY_s).
+\]
+Since $|A|\le1$, Lemma~\ref{lem:fourier} applies with $a=jA(s/R)$ and $\theta=Rf(s/R)$. Substituting it into $\e(jY_s)$ gives
+\[
+\cS_j(t,h,k)=\sum_{|p|\le K_0}\ \sum_{s/R\in I_t}c_p\bigl(jA(s/R)\bigr)\,\e\Bigl(R(pf+jg)\Bigl(\frac sR\Bigr)+jV\Bigl(\frac sR\Bigr)\Bigr)
++O\Bigl(\sum_{s/R\in I_t}E_{K_0}\bigl(Rf(s/R)\bigr)\Bigr).
+\]
+Write $\Theta_p(x)=p+jA(x)$. When $\Theta_p\ne0$, the coefficient is $(1-\e(-jA))/(2\pi i\,\Theta_p)$, because
+$\e(-p)=1$. Splitting the numerator produces two phases, with $U=V$ and $U=V-A$; the remaining
+amplitude is $1/(2\pi i\,\Theta_p)$. Since $A$ is monotone, $\Theta_p$ is monotone, which controls the number of
+intervals and the total variation of every amplitude below. We split the pairs $(p,x)$ into four regions.
+
+\emph{Region 1: $|\Theta_p(x)|\le bj$.} Then $|p|\le2j$. Using $w=A+\sigma$, the bound $|w_{U,R}-w|\le\sigma/4$, and $b\le\sigma/8$, we get
+$p+jw_{U,R}=\Theta_p+j\sigma+j(w_{U,R}-w)\asymp j\sigma$. So the curvature of both phases is comparable to
+$jf''\sigma/R$. The product $f''\sigma$ satisfies
+\begin{equation}\label{eq:fsigma}
+f''(x)\sigma(x)=\frac{16hv}{x^2g(x)^3},\qquad c\lambda^{-3}\le f''\sigma\le\frac{C\lambda^2}{t}.
+\end{equation}
+For the lower bound use $x^2\le4t$, $hv\ge t/2$ and $g\le3\lambda$. For the upper bound use $g^3\ge8v^{3/2}$, $h<t$ and $x\ge t/(2\lambda)$.
+Lemma~\ref{lem:alg} then bounds every partial sum over an interval of length $\ell$ by
+\begin{equation}\label{eq:reg1}
+C\Bigl(\frac{\lambda}{\sqrt t}(\ell+1)\sqrt{j/R}+\lambda^{3/2}\sqrt{R/j}\Bigr).
+\end{equation}
+Where $|\Theta_p|\le1$, the coefficient equals the smooth function $(1-\e(-\Theta_p))/(2\pi i\Theta_p)$ (with value $1$ at
+$\Theta_p=0$), so it has bounded supremum and variation on each interval. Over all $p$ these intervals
+number $O(j)$, and their lengths sum to $O(\sqrt tR)$. In the bands $Q<|\Theta_p|\le2Q$, with $Q$ running over powers
+of two, there are $O(j)$ intervals of total length $O(\sqrt tRQ)$. After the split, the amplitude there is $O(1/Q)$.
+Partial summation~\eqref{eq:ps} with~\eqref{eq:reg1}, summed over the $O(\log 2j)$ bands, gives a total
+contribution of at most
+\begin{equation}\label{eq:R1}
+C\lambda^{3/2}\sqrt{Rj}\,\log2j.
+\end{equation}
+
+\emph{Region 2: $|p|\le2j$ and $|\Theta_p(x)|>bj$.} By~\eqref{eq:sigma}, $b^{-1}\le C\lambda^4/(hv)$; the term $1$
+in the definition of $b$ is covered because $hv\le t^2/4<\lambda^4/64$. On at most two intervals per frequency,
+the amplitude $1/\Theta_p$ has supremum and variation at most $C\lambda^4/(hvj)$. There are $O(j)$ frequencies,
+so~\eqref{eq:ps} and Lemma~\ref{lem:expsum} give the contribution
+\begin{equation}\label{eq:R2}
+C\frac{\lambda^4}{hv}\bigl(\lambda^{5/4}R^{3/4}j^{-1/4}+\lambda^{3/2}\sqrt{Rj}\bigr).
+\end{equation}
+
+\emph{Region 3: $2j<|p|\le\Omega_{t,h}j$.} Here $|\Theta_p|\ge|p|/2$, so the amplitude costs $O(1/|p|)$. The sum of these
+over the region is $O(\log\omega_{t,h})=O(\log2\lambda)$. By Lemma~\ref{lem:expsum} the contribution is at most
+\begin{equation}\label{eq:R3}
+C\log2\lambda\,\bigl(\lambda^{5/4}R^{3/4}j^{-1/4}+\lambda^{3/2}\sqrt{Rj}\bigr).
+\end{equation}
+
+\emph{Region 4: $\Omega_{t,h}j<|p|\le K_0$.} Now both $|\Theta_p|$ and $|p+jw_{U,R}|$ are comparable to $|p|$, by~\eqref{eq:Abounds}
+and~\eqref{eq:sigma}, once $C_3$ is large. Lemma~\ref{lem:alg} on the whole of $I_t$ gives the bound
+$C\bigl(\lambda^{3/2}t^{-1/2}\sqrt{R|p|}+t^{1/4}\sqrt{R/|p|}\bigr)$. Weighting by the amplitude $O(1/|p|)$ and summing over $|p|\le K_0$ gives at most
+\begin{equation}\label{eq:R4}
+C\lambda^{3/2}\sqrt{RK_0}.
+\end{equation}
+
+\subsection{Summing over the parameters}
+Let $\mathcal P_\lambda$ be the set of integer triples $(t,h,k)$ with $2\le t<\lambda^2/4$, $1\le h<t$ and $0\le k\le2\lambda^2$. It has
+at most $C\lambda^6$ elements. For Region~2 we need the sharper weighted count
+\begin{equation}\label{eq:hv}
+\sum_{(t,h,k)\in\mathcal P_\lambda}\frac1{h(t-h)}\le C\lambda^2(\log2\lambda)^2.
+\end{equation}
+Indeed, with $\mathsf H_n=\sum_{a\le n}1/a$, we have $\sum_{h=1}^{t-1}\frac1{h(t-h)}=\frac{2\mathsf H_{t-1}}t$ and
+$\sum_{2\le t\le X}\mathsf H_{t-1}/t\le C(\log2X)^2$.
+
+Let $\cS_j=\sum_{(t,h,k)\in\mathcal P_\lambda}|\cS_j(t,h,k)|$. Adding~\eqref{eq:R1}--\eqref{eq:R4} and the truncation
+error~\eqref{eq:Esum}, using~\eqref{eq:hv} for Region~2 and $K_0=4K\asymp R^{1/3}$, gives
+\begin{equation}\label{eq:Sj}
+\cS_j\le C\bigl(\lambda^{15/2}\sqrt{Rj}\{\log2j+(\log2\lambda)^2\}+\lambda^{29/4}(\log2\lambda)^2R^{3/4}j^{-1/4}
++\lambda^{15/2}R^{2/3}+\lambda^7R^{2/3}\log2R\bigr).
+\end{equation}
+
+It remains to pass from exponential sums to a count. The width $C\lambda^6/R$ in~\eqref{eq:Ys} is at most
+$1/(2(K+1))$ once $R\ge C_1\lambda^{12}$. Consider the Fej\'er kernel
+\[
+\mathcal F_K(y)=\frac1{K+1}\Bigl|\sum_{a=0}^{K}\e(ay)\Bigr|^2=\sum_{|j|\le K}\Bigl(1-\frac{|j|}{K+1}\Bigr)\e(jy).
+\]
+It is nonnegative, and $\mathcal F_K(y)\ge4(K+1)/\pi^2$ when $\norm y\le1/(2(K+1))$ (use
+$\mathcal F_K(y)=\sin^2(\pi(K+1)y)/((K+1)\sin^2(\pi y))$ and $\sin x\ge2x/\pi$ on $[0,\pi/2]$). So the number of eligible $s$ for fixed
+$(t,h,k)$ is at most $C(K+1)^{-1}\sum_{s/R\in I_t}\mathcal F_K(Y_s)$. The term $j=0$ contributes $O(\lambda R/K)$ for each
+tuple, since there are $O(\lambda R)$ integers $s$ with $s/R\in I_t$. Summing over the tuples,
+\[
+\cT(N,H)\le C\Bigl(\frac{\lambda^7R}K+\frac1K\sum_{j=1}^K\cS_j\Bigr).
+\]
+By~\eqref{eq:Sj}, $\sum_{j\le K}\sqrt j\le CK^{3/2}$, $\sum_{j\le K}j^{-1/4}\le CK^{3/4}$ and $K\asymp R^{1/3}$, we obtain
+\begin{equation}\label{eq:Tfinal}
+\cT(N,H)\le C\lambda^{15/2}R^{2/3}\bigl\{\log2R+(\log2\lambda)^2\bigr\}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Since $R^{2/3}=N^{1/3}$, \eqref{eq:Tfinal} is~\eqref{eq:Tbound}. The hypothesis $R\ge C_1\lambda^{12}$ implies $R\ge\lambda$, so
+Theorem~\ref{thm:pairs} applies. Combined with Proposition~\ref{prop:CD}, it gives~\eqref{eq:Duniform}, because the
+error in~\eqref{eq:pairs} is smaller than the bound~\eqref{eq:Tbound}. For $2\le\lambda\le2\sqrt2$ we have $\cT=0$ and the
+same argument applies.
+\end{proof}
+
+\section{Evaluation of the coefficient}\label{sec:coef}
+
+The arithmetic weights $\rho(t)$ in $G(\lambda)$ reduce to the divisor function, which lets us
+compute the first two terms of $G$.
+
+\begin{theorem}\label{thm:coef}
+For $\lambda\ge2$,
+\begin{equation}\label{eq:Gasym}
+G(\lambda)=\frac{\lambda^3}{\pi^2}\log\lambda+\kappa\lambda^3+O(\lambda^2),
+\end{equation}
+with $\kappa$ as in~\eqref{eq:kappa} and an absolute implied constant.
+\end{theorem}
+
+\begin{proof}
+Grouping the terms of $\rho(n)$ by $d=\gcd(a,n)$ and using $\varphi(d)/d=\sum_{k\mid d}\mu(k)/k$ gives
+\[
+a(n):=\frac{\rho(n)}{n}=\sum_{d\mid n}\frac{\varphi(d)}{d}=\sum_{k\mid n}\frac{\mu(k)}{k}\,\tau\Bigl(\frac nk\Bigr).
+\]
+Dirichlet's divisor estimate
+\[
+\sum_{n\le y}\tau(n)=y\log y+(2\gamma-1)y+O(\sqrt y)\qquad(y\ge1)
+\]
+follows by writing the left side as $2\sum_{d\le m}\floor{y/d}-m^2$ with $m=\floor{\sqrt y}$ and using
+$\sum_{d\le m}1/d=\log m+\gamma+O(1/m)$. Insert it into
+\[
+\cA(x):=\sum_{n\le x}a(n)=\sum_{k\le x}\frac{\mu(k)}k\sum_{n\le x/k}\tau(n).
+\]
+The error terms sum to $O(\sqrt x)$, because $\sum_k k^{-3/2}$ converges. Extending the two main sums over $k$ to
+infinity costs $O(\log2x)$. Using
+\[
+\sum_{k\ge1}\frac{\mu(k)}{k^2}=\frac1{\zeta(2)},\qquad\sum_{k\ge1}\frac{\mu(k)\log k}{k^2}=\frac{\zeta'(2)}{\zeta(2)^2},
+\]
+which follow from the Euler product for $1/\zeta(s)$ and its derivative at $s=2$, we obtain
+\begin{equation}\label{eq:Asum}
+\cA(x)=a_0x\log x+b_0x+O(\sqrt x),\qquad a_0=\frac1{\zeta(2)},\quad b_0=\frac{2\gamma-1}{\zeta(2)}-\frac{\zeta'(2)}{\zeta(2)^2}.
+\end{equation}
+This also holds for $0<x<1$, where $\cA(x)=0$, because $x|\log x|=O(\sqrt x)$ there.
+
+Put $X=\lambda^2/4$ and $v_\lambda(x)=\sqrt x\,F(\lambda/\sqrt x)$ for $0<x\le X$. Then $G(\lambda)=\sum_{n\le X}a(n)v_\lambda(n)$ and $v_\lambda(X)=0$.
+Using $F'(z)=\arcosh(z/2)$ one finds
+\[
+-v_\lambda'(x)=\frac{\sqrt{\lambda^2-4x}}{2x}.
+\]
+Partial summation (the boundary terms vanish) followed by~\eqref{eq:Asum} gives
+\[
+G(\lambda)=\int_0^X\cA(x)\,\bigl(-v_\lambda'(x)\bigr)\,dx=\frac12\int_0^X(a_0\log x+b_0)\sqrt{\lambda^2-4x}\,dx+O(\lambda^2),
+\]
+where the error is $\int_0^XO(x^{-1/2}\lambda)\,dx=O(\lambda^2)$. Substitute $x=\lambda^2y/4$ and use
+\[
+\int_0^1\sqrt{1-y}\,dy=\frac23,\qquad\int_0^1\log y\,\sqrt{1-y}\,dy=\frac43\log2-\frac{16}9.
+\]
+(The second integral follows by putting $y=1-u^2$ and integrating elementarily.) The result is
+\[
+G(\lambda)=\lambda^3\Bigl(\frac{a_0}6\log\lambda+\frac{b_0}{12}-\frac{2a_0}9\Bigr)+O(\lambda^2).
+\]
+Since $\zeta(2)=\pi^2/6$, we have $a_0/6=1/\pi^2$ and $b_0/12-2a_0/9=\kappa$, which is~\eqref{eq:Gasym}.
+\end{proof}
+
+\begin{remark}
+Numerically the remainder in~\eqref{eq:Gasym} is about $0.124\lambda$ for $10\le\lambda\le2000$, which suggests that
+the true error is $O(\lambda)$. We do not need this.
+\end{remark}
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+If $0<\lambda\le2$ then $H\le2\sqrt N<1+2\sqrt N$, and Proposition~\ref{prop:mult} gives $D=0$, in agreement with
+$G(\lambda)=0$. For fixed $\lambda>2$ the condition $\sqrt N\ge C_1\lambda^{12}$ holds for all large $N$, so~\eqref{eq:Duniform}
+gives~\eqref{eq:thm1}. If $2<\lambda\le2\sqrt2$ then $H<2+2\sqrt{2N}$, so every product has at most two representations by
+Proposition~\ref{prop:mult}, and $D=\cC$. Only $t=1$ contributes to~\eqref{eq:G}, with $\rho(1)=1$, so $G(\lambda)=F(\lambda)$.
+Theorem~\ref{thm:pairs} then gives the error $O_\lambda(N^{1/3})$.
+\end{proof}
+
+Before restricting the range, we record a uniform formula. If $\lambda=H/\sqrt N\ge2$ and $\sqrt N\ge C_1\lambda^{12}$,
+then Theorems~\ref{thm:uniform} and~\ref{thm:coef} give
+\begin{equation}\label{eq:uniform2}
+D(N,H)=\frac{H^3}N\Bigl(\frac{\log\lambda}{\pi^2}+\kappa+O\bigl(\lambda^{-1}+\lambda^{9/2}N^{-1/6}\{\log2N+(\log2\lambda)^2\}\bigr)\Bigr).
+\end{equation}
+Indeed, here $H=\lambda\sqrt N$ exactly, and we divide the errors of those theorems by $\sqrt N\lambda^3=H^3/N$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:growing}]
+If $2\le\lambda\le N^\delta$ with $\delta<1/27$, then $\sqrt N/\lambda^{12}\ge N^{1/2-12\delta}\to\infty$. (This step needs only
+$\delta<1/24$.) So~\eqref{eq:uniform2} applies once $N$ is large in terms of $\delta$. Moreover
+$\lambda^{9/2}N^{-1/6}\le N^{9\delta/2-1/6}=N^{-\varepsilon_\delta}$, and this is where $\delta<1/27$ is needed. Also
+$\log2N+(\log2\lambda)^2\le C(\log2N)^2$ with an absolute $C$. This proves~\eqref{eq:thm3}. If moreover $\lambda\to\infty$, both
+error terms tend to zero.
+\end{proof}
+
+Theorem~\ref{thm:growing} makes no assertion at $\delta=1/27$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:two}]
+Each product with at least three representations contributes at least one to $\cT$, which gives the first
+inequality in~\eqref{eq:B}. Next,
+\[
+D-B_2=\sum_{m:\,r(m)\ge3}\bigl(r(m)-1\bigr),\qquad r-1\le2\binom r3\quad(r\ge3),
+\]
+which gives the second. For fixed $\lambda>2$, Theorems~\ref{thm:fixed} and~\ref{thm:uniform} give the stated estimates,
+and since $G(\lambda)>0$ the proportion tends to one. In the growing range, the proof of Theorem~\ref{thm:growing} gives
+$\cT\ll(H^3/N)N^{-\varepsilon_\delta}(\log2N)^2$, while $D\sim H^3\log(H/\sqrt N)/(\pi^2N)$. Hence $\cT=o(D)$, and~\eqref{eq:B}
+gives the last assertion.
+\end{proof}
+
+\paragraph{The first threshold.} For $2<\lambda\le2\sqrt2$ the parametrization reduces to
+\[
+D(N,H)=\#\{(s,u)\in\N^2:s\le u,\ N\le su,\ (s+1)(u+1)\le N+H\},
+\]
+and every coincidence has the form $(su)\cdot\bigl((s+1)(u+1)\bigr)=\bigl(s(u+1)\bigr)\cdot\bigl((s+1)u\bigr)$. From
+$F'(z)=\arcosh(z/2)$ we get
+\[
+F(2+\epsilon)=\tfrac23\epsilon^{3/2}+O(\epsilon^{5/2})\qquad(\epsilon\downarrow0),
+\]
+which describes the coefficient at its first threshold. An asymptotic formula as $\lambda\downarrow2$ would also require
+comparing this with the error term of Theorem~\ref{thm:fixed}.
+
+\section{Numerical check}\label{sec:numerics}
+The pair parametrization makes the exact computation of $D$, $\cC$ and $\cT$ fast. Each pair of
+representations is listed from the triples $(t,s,u)$ of Lemma~\ref{lem:param}, and pairs are grouped by their
+product. Table~\ref{tab:num} compares $D(N,H)$ with $\sqrt N\,G(\lambda)$ for $H=\floor{\lambda\sqrt N}$. The normalized error
+$(D-\sqrt NG)/N^{1/3}$ stays small. The triple count is tiny, and for fixed $\lambda$ it barely grows with $N$. This indicates that the
+bound~\eqref{eq:Tbound} is far from the truth. The code, together with checks of the identities used in
+Sections~\ref{sec:pairs}--\ref{sec:coef}, is available in the repository listed below.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$\lambda$ & $N$ & $D(N,H)$ & $\sqrt N\,G(\lambda)$ & $\cT(N,H)$ & $(D-\sqrt NG)/N^{1/3}$\\
+\midrule
+2.5 & $10^{8}$ & 2\,258 & 2\,328.7 & 0 & $-0.152$\\
+2.5 & $10^{10}$ & 23\,174 & 23\,286.8 & 0 & $-0.052$\\
+4 & $10^{8}$ & 31\,617 & 31\,780.4 & 3 & $-0.352$\\
+4 & $10^{10}$ & 318\,023 & 317\,803.8 & 3 & $0.102$\\
+6 & $10^{8}$ & 186\,346 & 187\,008.0 & 96 & $-1.426$\\
+6 & $10^{10}$ & 1\,870\,961 & 1\,870\,079.8 & 110 & $0.409$\\
+\bottomrule
+\end{tabular}
+\caption{Exact deficits compared with the main term of Theorem~\ref{thm:fixed}.}\label{tab:num}
+\end{table}
+
+\section*{Statements and declarations}
+\noindent\textbf{Funding.} No funding was received for this research.
+
+\smallskip\noindent\textbf{Competing interests.} The author declares no competing interests relevant to this article.
+
+\smallskip\noindent\textbf{Data availability.} The results are theoretical. Verification code is available at
+\url{https://github.com/ramanujamath/repeated-products-sqrt-scale}.
+
+\smallskip\noindent\textbf{AI assistance.} AI tools assisted with drafting, mathematical exploration, symbolic checks and
+preparation of verification code. Responsibility for the manuscript and its claims rests with the author.
+
+\begin{thebibliography}{99}
+
+\bibitem{AC} M. Afifurrahman and C. C. Corrigan, Moments of restricted divisor functions, \emph{Mathematika} \textbf{72} (2026), e70060.
+\url{https://doi.org/10.1112/mtk.70060}.
+
+\bibitem{Chan2005} T. H. Chan, Finding almost squares II, \emph{Integers} \textbf{5} (2005), A23.
+\url{https://arxiv.org/abs/math/0503438}.
+
+\bibitem{Chan2018} T. H. Chan, Numbers with three close factorizations and lattice points on hyperbolas,
+\emph{Integers} \textbf{18} (2018), A13.
+
+\bibitem{DP} J. Dick and F. Pillichshammer, \emph{Digital Nets and Sequences: Discrepancy Theory and Quasi-Monte Carlo
+Integration}, Cambridge University Press, 2010. \url{https://doi.org/10.1017/CBO9780511761188}.
+
+\bibitem{ErdosTurk} P. Erd\H{o}s and J. Turk, Products of integers in short intervals, \emph{Acta Arith.} \textbf{44} (1984),
+147--174. \url{https://doi.org/10.4064/aa-44-2-147-174}.
+
+\bibitem{Ford} K. Ford, The distribution of integers with a divisor in a given interval, \emph{Ann. of Math. (2)} \textbf{168} (2008),
+367--433. \url{https://doi.org/10.4007/annals.2008.168.367}.
+
+\bibitem{GK} S. W. Graham and G. Kolesnik, \emph{Van der Corput's Method of Exponential Sums}, London Math. Soc. Lecture Note
+Ser. 126, Cambridge University Press, 1991.
+
+\bibitem{Kolesnik} G. Kolesnik, Estimation of some exponential sums containing the fractional part function and some other
+``non-standard'' exponential sums, \emph{Acta Arith.} \textbf{108} (2003), 315--326. \url{https://doi.org/10.4064/aa108-4-2}.
+
+\bibitem{KN} L. Kuipers and H. Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley-Interscience, New York, 1974.
+
+\bibitem{SX} K. Soundararajan and M. W. Xu, Central limit theorems for random multiplicative functions, \emph{J. Anal. Math.}
+\textbf{151} (2023), 343--374. \url{https://doi.org/10.1007/s11854-023-0331-y}.
+
+\bibitem{XZ} M. W. Xu and Y. Zhou, On product sets of arithmetic progressions, \emph{Discrete Anal.} (2023), Paper No.~10, 31 pp.
+\url{https://doi.org/10.19086/da.84267}.
+
+\end{thebibliography}
+
+\end{document}
